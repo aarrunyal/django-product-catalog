@@ -39,29 +39,30 @@ Add Python dependencies with `uv add <pkg>` and JS dependencies with `pnpm add <
 
 ### Structure
 
-- Project settings, the root `urls.py` and WSGI/ASGI live in `server/config/`.
-- Apps live in `server/apps/<app>/`, with `AppConfig.name = "apps.<app>"`. Code shared across apps (pagination class, schema helpers, base classes) goes in `apps/core/`.
-- Each app splits its code into the packages `models/`, `choices/`, `managers/`, `services/`, `serializers/` and `views/`, plus `urls.py`, `admin.py` and `tests/`.
-- Each package has **one file per model**, named after the model: `models/product.py`, `choices/product_choices.py`, `managers/product_manager.py`, `services/product_service.py`, `serializers/product_serializer.py`, `views/product_views.py`.
-- Every model has its own manager file and service file, plus a choices file if it has choices.
+- Project settings, the root `urls.py` and WSGI/ASGI live in `server/core/`.
+- Apps live in `server/apps/<app>/`, with `AppConfig.name = "apps.<app>"`. Code shared across apps (pagination class, schema helpers, base classes) goes in `server/core/base/`.
+- Every model subclasses the abstract `BaseModel` from `core.base.models`, which adds `created_at` / `updated_at` / `is_archived`. Being abstract, it has no manager or service of its own.
+- Every model's `QuerySet` subclasses `BaseManager` from `core.base.managers`, which provides `non_archived()` and `filter_by_name(name)` (models using it need a `name` field).
+- Each app keeps its models, choices, managers and services in **one module each**: `models.py`, `choices.py`, `managers.py` and `services.py`. Each module holds that layer's code for every model in the app; don't split them into packages.
+- Serializers and views are packages with **one file per model**, named after the model: `serializers/product_serializer.py`, `views/product_views.py`. Each app also has `urls.py`, `admin.py` and `tests/`.
+- Every model has its own `QuerySet` class in `managers.py` and service class in `services.py`, plus a choices class in `choices.py` if it has choices.
 - `views/` files contain only class-based views (see **Views** below).
-- Import every model in `models/__init__.py`, because Django only finds models imported there.
 
 ### Request flow
 
-`urls.py → APIView → <Model>Service → <Model>Manager / QuerySet → Model`
+`urls.py → APIView → <Model>Service → <Model>QuerySet → Model`
 
-Imports only go one way: `choices ← managers ← models ← services / serializers ← views`. Managers use `self.model` and never import model classes.
+Imports only go one way: `choices ← managers ← models ← services / serializers ← views`. QuerySets use `self.model` and never import model classes.
 
 ### Rules
 
-- **Models**: fields, `Meta`, `__str__`, and `objects = <Model>Manager()`. No business logic and no query helpers.
-- **Choices**: every set of choices is a `models.TextChoices` / `models.IntegerChoices` class in `choices/<model>_choices.py`, named `<Model><Field>` (e.g. `ProductStatus`). No inline choice tuples in models or serializers.
+- **Models**: fields, `Meta`, `__str__`, and `objects = <Model>QuerySet.as_manager()`. No business logic and no query helpers.
+- **Choices**: every set of choices is a `models.TextChoices` / `models.IntegerChoices` class in the app's `choices.py`, named `<Model><Field>` (e.g. `ProductStatus`). No inline choice tuples in models or serializers.
 - **Managers**: each model has a custom `QuerySet` and a manager built with `models.Manager.from_queryset(...)`. Every reusable query is a chainable method here (`active()`, `search(term)`, `with_related()`). Don't chain raw `.filter()` calls anywhere except managers and services.
 - **Services**: each model has a `<Model>Service` class, the only entry point for business operations on that model: list/get/create/update/delete and any domain actions. All writes happen here. Wrap a write in `transaction.atomic` when it touches more than one row or model. When a lookup should return 404, the service raises DRF's `NotFound`.
 - **Serializers**: `ModelSerializer` by default, with an explicit `fields` list (never `"__all__"`). Use a plain `Serializer` only for payloads not backed by a model (e.g. an action's input), and add a one-line comment saying why. Serializers validate and shape data but never write: don't call `serializer.save()`. Pass `serializer.validated_data` to the service instead.
 - **Views**: every view is **class-based**. Every class in a `views/` file is a `rest_framework.views.APIView` subclass. **No function-based views**: no plain Django view functions and no `@api_view`. Also no ViewSets, routers, generic views (`ListCreateAPIView`, …) or mixins. Group one resource's endpoints into classes by URL, e.g. `ProductListView` for `/api/products/` and `ProductDetailView` for `/api/products/<int:pk>/`, with one method per HTTP verb (`get`, `post`, `put`, `patch`, `delete`). Views stay thin: validate with the serializer → call the service → serialize the result → return `Response`. No ORM calls in views.
-- **Pagination**: `APIView` has no built-in pagination. Call the shared paginator from `apps/core` explicitly in the view, and declare the paginated envelope in `responses` so the generated TS type includes `count / next / previous / results`.
+- **Pagination**: `APIView` has no built-in pagination. Call the shared paginator from `core/base` explicitly in the view, and declare the paginated envelope in `responses` so the generated TS type includes `count / next / previous / results`.
 - **Schema (critical for Orval)**: drf-spectacular can't infer serializers from an `APIView`, so every handler method needs
   `@extend_schema(operation_id=..., tags=[...], request=..., responses=...)`.
   - `operation_id` is snake_case `<resource>_<action>`: `products_list`, `products_retrieve`, `products_create`, `products_update`, `products_partial_update`, `products_destroy`. Orval turns it into the function name (`productsList`).
@@ -69,8 +70,8 @@ Imports only go one way: `choices ← managers ← models ← services / seriali
   - Declare query params with `OpenApiParameter` so they become typed params.
   - The schema must build with no warnings (see the `spectacular` command above). If choices cause an enum-name warning, add the class to `ENUM_NAME_OVERRIDES`.
 - **drf-spectacular settings**: `COMPONENT_SPLIT_REQUEST = True`, so the generated types are split (`Product` for responses, `ProductRequest` / `PatchedProductRequest` for request bodies). Schema routes: `/api/schema/`, `/api/schema/swagger-ui/`, `/api/schema/redoc/`.
-- **URLs**: include each app's `urls.py` under `/api/` in `config/urls.py`. Resource paths are plural and kebab-case (`/api/products/`, `/api/products/<int:pk>/`).
-- **Settings and env**: `config/settings.py` reads all config from `server/.env` through django-environ (`DATABASE_URL`, `REDIS_URL`, `DJANGO_*`, `CORS_ALLOWED_ORIGINS`). Never hardcode secrets or connection details. When you add a setting key, also add it to `server/.env.example`.
+- **URLs**: include each app's `urls.py` under `/api/` in `core/urls.py`. Resource paths are plural and kebab-case (`/api/products/`, `/api/products/<int:pk>/`).
+- **Settings and env**: `core/settings.py` reads all config from `server/.env` through django-environ (`DATABASE_URL`, `REDIS_URL`, `DJANGO_*`, `CORS_ALLOWED_ORIGINS`). Never hardcode secrets or connection details. When you add a setting key, also add it to `server/.env.example`.
 - **CORS**: `django-cors-headers`, allowing `http://localhost:5173` in development.
 - **Tests**: test services and manager methods first. Views get request-level tests that check status codes and response shape.
 
@@ -117,8 +118,8 @@ Never fix a frontend type error by editing `src/api/generated/`. Fix the backend
 - Function-based views (plain view functions or `@api_view`)
 - ViewSets, routers, generic views or mixins
 - ORM queries or business logic in views or serializers, or `serializer.save()` in views
-- Choices defined inline instead of in `choices/`
-- A model without its own manager and service file
+- Choices defined inline instead of in `choices.py`
+- A model without its own manager and service class
 - `fields = "__all__"`, or a plain `Serializer` for model data without a stated reason
 - An `APIView` method without `@extend_schema`
 - Hand-editing `client/src/api/generated/`
