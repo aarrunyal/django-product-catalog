@@ -1,0 +1,2560 @@
+[
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics",
+      "description": "Gadgets, audio gear and everyday tech accessories.",
+      "is_archived": false,
+      "created_at": "2026-08-01T10:00:00Z",
+      "updated_at": "2026-08-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Home & Kitchen",
+      "slug": "home-kitchen",
+      "description": "Cookware, kitchen tools and home essentials.",
+      "is_archived": false,
+      "created_at": "2026-08-01T11:00:00Z",
+      "updated_at": "2026-08-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "name": "Books",
+      "slug": "books",
+      "description": "Programming, software design and engineering books.",
+      "is_archived": false,
+      "created_at": "2026-08-01T12:00:00Z",
+      "updated_at": "2026-08-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+      "name": "Sports & Outdoors",
+      "slug": "sports-outdoors",
+      "description": "Fitness gear and outdoor equipment.",
+      "is_archived": false,
+      "created_at": "2026-08-01T13:00:00Z",
+      "updated_at": "2026-08-01T13:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing",
+      "description": "Everyday apparel and accessories.",
+      "is_archived": false,
+      "created_at": "2026-08-01T14:00:00Z",
+      "updated_at": "2026-08-01T14:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 6,
+    "fields": {
+      "name": "Discontinued",
+      "slug": "discontinued",
+      "description": "Products no longer sold.",
+      "is_archived": true,
+      "created_at": "2026-08-01T15:00:00Z",
+      "updated_at": "2026-08-01T15:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 7,
+    "fields": {
+      "name": "Beauty & Personal Care",
+      "slug": "beauty-personal-care",
+      "description": "Skincare, haircare and grooming essentials.",
+      "is_archived": false,
+      "created_at": "2026-08-01T16:00:00Z",
+      "updated_at": "2026-08-01T16:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 8,
+    "fields": {
+      "name": "Toys & Games",
+      "slug": "toys-games",
+      "description": "Games, puzzles and toys for all ages.",
+      "is_archived": false,
+      "created_at": "2026-08-01T17:00:00Z",
+      "updated_at": "2026-08-01T17:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 9,
+    "fields": {
+      "name": "Office Supplies",
+      "slug": "office-supplies",
+      "description": "Desk gear, stationery and workspace upgrades.",
+      "is_archived": false,
+      "created_at": "2026-08-01T18:00:00Z",
+      "updated_at": "2026-08-01T18:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 10,
+    "fields": {
+      "name": "Pet Supplies",
+      "slug": "pet-supplies",
+      "description": "Food, toys and comfort for cats and dogs.",
+      "is_archived": false,
+      "created_at": "2026-08-01T19:00:00Z",
+      "updated_at": "2026-08-01T19:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+      "name": "New Arrival",
+      "slug": "new-arrival",
+      "is_archived": false,
+      "created_at": "2026-08-02T10:00:00Z",
+      "updated_at": "2026-08-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Bestseller",
+      "slug": "bestseller",
+      "is_archived": false,
+      "created_at": "2026-08-02T11:00:00Z",
+      "updated_at": "2026-08-02T11:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Sale",
+      "slug": "sale",
+      "is_archived": false,
+      "created_at": "2026-08-02T12:00:00Z",
+      "updated_at": "2026-08-02T12:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Eco-Friendly",
+      "slug": "eco-friendly",
+      "is_archived": false,
+      "created_at": "2026-08-02T13:00:00Z",
+      "updated_at": "2026-08-02T13:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Limited Edition",
+      "slug": "limited-edition",
+      "is_archived": false,
+      "created_at": "2026-08-02T14:00:00Z",
+      "updated_at": "2026-08-02T14:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 6,
+    "fields": {
+      "name": "Gift Idea",
+      "slug": "gift-idea",
+      "is_archived": false,
+      "created_at": "2026-08-02T15:00:00Z",
+      "updated_at": "2026-08-02T15:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 7,
+    "fields": {
+      "name": "Premium",
+      "slug": "premium",
+      "is_archived": false,
+      "created_at": "2026-08-02T16:00:00Z",
+      "updated_at": "2026-08-02T16:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 8,
+    "fields": {
+      "name": "Clearance",
+      "slug": "clearance",
+      "is_archived": true,
+      "created_at": "2026-08-02T17:00:00Z",
+      "updated_at": "2026-08-02T17:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 9,
+    "fields": {
+      "name": "Best Value",
+      "slug": "best-value",
+      "is_archived": false,
+      "created_at": "2026-08-02T18:00:00Z",
+      "updated_at": "2026-08-02T18:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 10,
+    "fields": {
+      "name": "Handmade",
+      "slug": "handmade",
+      "is_archived": false,
+      "created_at": "2026-08-02T19:00:00Z",
+      "updated_at": "2026-08-02T19:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+      "name": "Wireless Noise-Cancelling Headphones",
+      "slug": "wireless-noise-cancelling-headphones",
+      "sku": "ELEC-0001",
+      "description": "Over-ear headphones with active noise cancelling and 30-hour battery life.",
+      "price": "199.99",
+      "stock_quantity": 25,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        2,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-16T10:00:00Z",
+      "updated_at": "2026-08-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+      "name": "Smart Fitness Watch",
+      "slug": "smart-fitness-watch",
+      "sku": "ELEC-0002",
+      "description": "Tracks heart rate, sleep and workouts, with built-in GPS.",
+      "price": "149.00",
+      "stock_quantity": 40,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        1,
+        4
+      ],
+      "tags": [
+        1,
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-17T10:00:00Z",
+      "updated_at": "2026-08-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+      "name": "Portable Bluetooth Speaker",
+      "slug": "portable-bluetooth-speaker",
+      "sku": "ELEC-0003",
+      "description": "Water-resistant speaker with 12 hours of playback.",
+      "price": "59.99",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        3
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-18T10:00:00Z",
+      "updated_at": "2026-08-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+      "name": "Mechanical Keyboard",
+      "slug": "mechanical-keyboard",
+      "sku": "ELEC-0004",
+      "description": "Tenkeyless keyboard with hot-swappable switches.",
+      "price": "89.00",
+      "stock_quantity": 15,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        1
+      ],
+      "tags": [
+        1
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-19T10:00:00Z",
+      "updated_at": "2026-08-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+      "name": "Stainless Steel Chef's Knife",
+      "slug": "stainless-steel-chefs-knife",
+      "sku": "HOME-0001",
+      "description": "8-inch forged chef's knife with a full tang.",
+      "price": "79.95",
+      "stock_quantity": 30,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        7,
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-20T10:00:00Z",
+      "updated_at": "2026-08-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+      "name": "12-Inch Cast Iron Skillet",
+      "slug": "12-inch-cast-iron-skillet",
+      "sku": "HOME-0002",
+      "description": "Pre-seasoned skillet for stovetop, oven and campfire.",
+      "price": "44.00",
+      "stock_quantity": 50,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-21T10:00:00Z",
+      "updated_at": "2026-08-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 7,
+    "fields": {
+      "name": "Bamboo Cutting Board Set",
+      "slug": "bamboo-cutting-board-set",
+      "sku": "HOME-0003",
+      "description": "Set of three bamboo boards in different sizes.",
+      "price": "29.99",
+      "stock_quantity": 60,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        4,
+        3
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-22T10:00:00Z",
+      "updated_at": "2026-08-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 8,
+    "fields": {
+      "name": "Pour-Over Coffee Maker",
+      "slug": "pour-over-coffee-maker",
+      "sku": "HOME-0004",
+      "description": "Glass pour-over brewer with a reusable steel filter.",
+      "price": "38.00",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-23T10:00:00Z",
+      "updated_at": "2026-08-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 9,
+    "fields": {
+      "name": "The Pragmatic Programmer",
+      "slug": "the-pragmatic-programmer",
+      "sku": "BOOK-0001",
+      "description": "20th anniversary edition of the classic software craftsmanship book.",
+      "price": "42.99",
+      "stock_quantity": 18,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-24T10:00:00Z",
+      "updated_at": "2026-08-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 10,
+    "fields": {
+      "name": "Clean Architecture",
+      "slug": "clean-architecture",
+      "sku": "BOOK-0002",
+      "description": "A craftsman's guide to software structure and design.",
+      "price": "36.50",
+      "stock_quantity": 22,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-08-25T10:00:00Z",
+      "updated_at": "2026-08-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 11,
+    "fields": {
+      "name": "Designing Data-Intensive Applications",
+      "slug": "designing-data-intensive-applications",
+      "sku": "BOOK-0003",
+      "description": "The big ideas behind reliable, scalable and maintainable systems.",
+      "price": "49.99",
+      "stock_quantity": 10,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        2,
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-26T10:00:00Z",
+      "updated_at": "2026-08-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 12,
+    "fields": {
+      "name": "Yoga Mat Pro",
+      "slug": "yoga-mat-pro",
+      "sku": "SPRT-0001",
+      "description": "6mm non-slip mat with a carrying strap.",
+      "price": "64.00",
+      "stock_quantity": 35,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [
+        4,
+        1
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-27T10:00:00Z",
+      "updated_at": "2026-08-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 13,
+    "fields": {
+      "name": "Insulated Water Bottle 1L",
+      "slug": "insulated-water-bottle-1l",
+      "sku": "SPRT-0002",
+      "description": "Double-walled steel bottle that keeps drinks cold for 24 hours.",
+      "price": "27.00",
+      "stock_quantity": 80,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4,
+        2
+      ],
+      "tags": [
+        4,
+        3
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-28T10:00:00Z",
+      "updated_at": "2026-08-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 14,
+    "fields": {
+      "name": "Trail Running Shoes",
+      "slug": "trail-running-shoes",
+      "sku": "SPRT-0003",
+      "description": "Lightweight trail shoes with a grippy outsole.",
+      "price": "119.99",
+      "stock_quantity": 12,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        4,
+        5
+      ],
+      "tags": [
+        1
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-29T10:00:00Z",
+      "updated_at": "2026-08-29T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 15,
+    "fields": {
+      "name": "Organic Cotton T-Shirt",
+      "slug": "organic-cotton-t-shirt",
+      "sku": "CLTH-0001",
+      "description": "Crew-neck tee made from 100% organic cotton.",
+      "price": "24.00",
+      "stock_quantity": 100,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [
+        4,
+        8
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-30T10:00:00Z",
+      "updated_at": "2026-08-30T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 16,
+    "fields": {
+      "name": "Merino Wool Beanie",
+      "slug": "merino-wool-beanie",
+      "sku": "CLTH-0002",
+      "description": "Soft, warm merino wool beanie.",
+      "price": "32.00",
+      "stock_quantity": 45,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        5
+      ],
+      "tags": [
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-08-31T10:00:00Z",
+      "updated_at": "2026-08-31T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 17,
+    "fields": {
+      "name": "Wired Earbuds (Legacy)",
+      "slug": "wired-earbuds-legacy",
+      "sku": "ELEC-0901",
+      "description": "Discontinued wired earbuds with an in-line mic.",
+      "price": "12.99",
+      "stock_quantity": 5,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1,
+        6
+      ],
+      "tags": [
+        8
+      ],
+      "is_archived": true,
+      "created_at": "2026-09-01T10:00:00Z",
+      "updated_at": "2026-09-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 18,
+    "fields": {
+      "name": "Retro Film Camera",
+      "slug": "retro-film-camera",
+      "sku": "ELEC-0902",
+      "description": "Discontinued 35mm point-and-shoot film camera.",
+      "price": "89.00",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        6
+      ],
+      "tags": [],
+      "is_archived": true,
+      "created_at": "2026-09-02T10:00:00Z",
+      "updated_at": "2026-09-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 19,
+    "fields": {
+      "name": "Portable DVD Player",
+      "slug": "portable-dvd-player",
+      "sku": "ELEC-0903",
+      "description": "Discontinued 10-inch portable DVD player.",
+      "price": "69.00",
+      "stock_quantity": 3,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1,
+        6
+      ],
+      "tags": [
+        8
+      ],
+      "is_archived": true,
+      "created_at": "2026-09-03T10:00:00Z",
+      "updated_at": "2026-09-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 20,
+    "fields": {
+      "name": "MP3 Player 8GB",
+      "slug": "mp3-player-8gb",
+      "sku": "ELEC-0904",
+      "description": "Discontinued pocket MP3 player with FM radio.",
+      "price": "29.00",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        6
+      ],
+      "tags": [
+        8
+      ],
+      "is_archived": true,
+      "created_at": "2026-09-04T10:00:00Z",
+      "updated_at": "2026-09-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 21,
+    "fields": {
+      "name": "27-Inch 4K Ultra HD Monitor",
+      "slug": "27-inch-4k-ultra-hd-monitor",
+      "sku": "ELEC-0005",
+      "description": "27-Inch 4K Ultra HD Monitor that fits any setup.",
+      "price": "329.99",
+      "stock_quantity": 60,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        1,
+        9
+      ],
+      "tags": [
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-05T10:00:00Z",
+      "updated_at": "2026-09-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 22,
+    "fields": {
+      "name": "Wireless Ergonomic Mouse",
+      "slug": "wireless-ergonomic-mouse",
+      "sku": "ELEC-0006",
+      "description": "Wireless Ergonomic Mouse built for everyday use.",
+      "price": "39.99",
+      "stock_quantity": 11,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1,
+        9
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-06T10:00:00Z",
+      "updated_at": "2026-09-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 23,
+    "fields": {
+      "name": "Gaming Headset with Mic",
+      "slug": "gaming-headset-with-mic",
+      "sku": "ELEC-0007",
+      "description": "Gaming Headset with Mic, backed by a two-year warranty.",
+      "price": "79.00",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-07T10:00:00Z",
+      "updated_at": "2026-09-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 24,
+    "fields": {
+      "name": "Portable Power Bank 20000mAh",
+      "slug": "portable-power-bank-20000mah",
+      "sku": "ELEC-0008",
+      "description": "Portable Power Bank 20000mAh, backed by a two-year warranty.",
+      "price": "45.99",
+      "stock_quantity": 4,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-08T10:00:00Z",
+      "updated_at": "2026-09-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 25,
+    "fields": {
+      "name": "Smart LED Light Bulb 4-Pack",
+      "slug": "smart-led-light-bulb-4-pack",
+      "sku": "ELEC-0009",
+      "description": "Smart LED Light Bulb 4-Pack, backed by a two-year warranty.",
+      "price": "34.95",
+      "stock_quantity": 29,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-09T10:00:00Z",
+      "updated_at": "2026-09-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 26,
+    "fields": {
+      "name": "USB-C Docking Station",
+      "slug": "usb-c-docking-station",
+      "sku": "ELEC-0010",
+      "description": "USB-C Docking Station that fits any setup.",
+      "price": "129.00",
+      "stock_quantity": 70,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        1,
+        9
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-10T10:00:00Z",
+      "updated_at": "2026-09-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 27,
+    "fields": {
+      "name": "E-Reader with Front Light",
+      "slug": "e-reader-with-front-light",
+      "sku": "ELEC-0011",
+      "description": "E-Reader with Front Light that fits any setup.",
+      "price": "139.99",
+      "stock_quantity": 23,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        4,
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-11T10:00:00Z",
+      "updated_at": "2026-09-11T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 28,
+    "fields": {
+      "name": "4K Action Camera",
+      "slug": "4k-action-camera",
+      "sku": "ELEC-0012",
+      "description": "4K Action Camera built for everyday use.",
+      "price": "249.00",
+      "stock_quantity": 77,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        1,
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-12T10:00:00Z",
+      "updated_at": "2026-09-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 29,
+    "fields": {
+      "name": "True Wireless Earbuds",
+      "slug": "true-wireless-earbuds",
+      "sku": "ELEC-0013",
+      "description": "True Wireless Earbuds, backed by a two-year warranty.",
+      "price": "99.99",
+      "stock_quantity": 96,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        1
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-13T10:00:00Z",
+      "updated_at": "2026-09-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 30,
+    "fields": {
+      "name": "Non-Stick Frying Pan Set",
+      "slug": "non-stick-frying-pan-set",
+      "sku": "HOME-0005",
+      "description": "Non-Stick Frying Pan Set for everyday home use.",
+      "price": "64.99",
+      "stock_quantity": 21,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-14T10:00:00Z",
+      "updated_at": "2026-09-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 31,
+    "fields": {
+      "name": "Electric Kettle 1.7L",
+      "slug": "electric-kettle-17l",
+      "sku": "HOME-0006",
+      "description": "Electric Kettle 1.7L for a better-equipped kitchen.",
+      "price": "39.00",
+      "stock_quantity": 145,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-15T10:00:00Z",
+      "updated_at": "2026-09-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 32,
+    "fields": {
+      "name": "Glass Food Storage Containers",
+      "slug": "glass-food-storage-containers",
+      "sku": "HOME-0007",
+      "description": "Glass Food Storage Containers for a better-equipped kitchen.",
+      "price": "32.50",
+      "stock_quantity": 71,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-16T10:00:00Z",
+      "updated_at": "2026-09-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 33,
+    "fields": {
+      "name": "French Press Coffee Maker",
+      "slug": "french-press-coffee-maker",
+      "sku": "HOME-0008",
+      "description": "French Press Coffee Maker, durable and easy to clean.",
+      "price": "29.95",
+      "stock_quantity": 57,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        2,
+        7,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-17T10:00:00Z",
+      "updated_at": "2026-09-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 34,
+    "fields": {
+      "name": "Ceramic Dinner Plate Set",
+      "slug": "ceramic-dinner-plate-set",
+      "sku": "HOME-0009",
+      "description": "Ceramic Dinner Plate Set, durable and easy to clean.",
+      "price": "54.00",
+      "stock_quantity": 140,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        2
+      ],
+      "tags": [
+        7,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-18T10:00:00Z",
+      "updated_at": "2026-09-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 35,
+    "fields": {
+      "name": "Digital Kitchen Scale",
+      "slug": "digital-kitchen-scale",
+      "sku": "HOME-0010",
+      "description": "Digital Kitchen Scale for a better-equipped kitchen.",
+      "price": "21.99",
+      "stock_quantity": 26,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-19T10:00:00Z",
+      "updated_at": "2026-09-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 36,
+    "fields": {
+      "name": "Linen Tablecloth",
+      "slug": "linen-tablecloth",
+      "sku": "HOME-0011",
+      "description": "Linen Tablecloth, durable and easy to clean.",
+      "price": "48.00",
+      "stock_quantity": 19,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [
+        5,
+        7,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-20T10:00:00Z",
+      "updated_at": "2026-09-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 37,
+    "fields": {
+      "name": "Silicone Baking Mat Set",
+      "slug": "silicone-baking-mat-set",
+      "sku": "HOME-0012",
+      "description": "Silicone Baking Mat Set for everyday home use.",
+      "price": "18.95",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-21T10:00:00Z",
+      "updated_at": "2026-09-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 38,
+    "fields": {
+      "name": "HEPA Air Purifier",
+      "slug": "hepa-air-purifier",
+      "sku": "HOME-0013",
+      "description": "HEPA Air Purifier, durable and easy to clean.",
+      "price": "159.00",
+      "stock_quantity": 90,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        2
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-22T10:00:00Z",
+      "updated_at": "2026-09-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 39,
+    "fields": {
+      "name": "Refactoring",
+      "slug": "refactoring",
+      "sku": "BOOK-0004",
+      "description": "Refactoring: a must-read for working software engineers.",
+      "price": "47.99",
+      "stock_quantity": 70,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-23T10:00:00Z",
+      "updated_at": "2026-09-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 40,
+    "fields": {
+      "name": "Domain-Driven Design",
+      "slug": "domain-driven-design",
+      "sku": "BOOK-0005",
+      "description": "Domain-Driven Design: a must-read for working software engineers.",
+      "price": "59.99",
+      "stock_quantity": 53,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-24T10:00:00Z",
+      "updated_at": "2026-09-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 41,
+    "fields": {
+      "name": "The Mythical Man-Month",
+      "slug": "the-mythical-man-month",
+      "sku": "BOOK-0006",
+      "description": "The Mythical Man-Month: a must-read for working software engineers.",
+      "price": "34.99",
+      "stock_quantity": 3,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        1,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-25T10:00:00Z",
+      "updated_at": "2026-09-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 42,
+    "fields": {
+      "name": "Code Complete",
+      "slug": "code-complete",
+      "sku": "BOOK-0007",
+      "description": "Code Complete: a must-read for working software engineers.",
+      "price": "44.99",
+      "stock_quantity": 81,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        1
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-26T10:00:00Z",
+      "updated_at": "2026-09-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 43,
+    "fields": {
+      "name": "Working Effectively with Legacy Code",
+      "slug": "working-effectively-with-legacy-code",
+      "sku": "BOOK-0008",
+      "description": "Working Effectively with Legacy Code, the classic reference edition.",
+      "price": "52.50",
+      "stock_quantity": 127,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-09-27T10:00:00Z",
+      "updated_at": "2026-09-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 44,
+    "fields": {
+      "name": "Site Reliability Engineering",
+      "slug": "site-reliability-engineering",
+      "sku": "BOOK-0009",
+      "description": "Site Reliability Engineering, the classic reference edition.",
+      "price": "45.00",
+      "stock_quantity": 143,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-28T10:00:00Z",
+      "updated_at": "2026-09-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 45,
+    "fields": {
+      "name": "Structure and Interpretation of Computer Programs",
+      "slug": "structure-and-interpretation-of-computer-programs",
+      "sku": "BOOK-0010",
+      "description": "Structure and Interpretation of Computer Programs, in paperback.",
+      "price": "55.00",
+      "stock_quantity": 141,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-29T10:00:00Z",
+      "updated_at": "2026-09-29T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 46,
+    "fields": {
+      "name": "Introduction to Algorithms",
+      "slug": "introduction-to-algorithms",
+      "sku": "BOOK-0011",
+      "description": "Introduction to Algorithms: a must-read for working software engineers.",
+      "price": "89.95",
+      "stock_quantity": 135,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [
+        2,
+        4,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-09-30T10:00:00Z",
+      "updated_at": "2026-09-30T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 47,
+    "fields": {
+      "name": "Fluent Python",
+      "slug": "fluent-python",
+      "sku": "BOOK-0012",
+      "description": "Fluent Python: a must-read for working software engineers.",
+      "price": "62.99",
+      "stock_quantity": 59,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        3
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-01T10:00:00Z",
+      "updated_at": "2026-10-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 48,
+    "fields": {
+      "name": "Adjustable Dumbbell Set",
+      "slug": "adjustable-dumbbell-set",
+      "sku": "SPRT-0004",
+      "description": "Adjustable Dumbbell Set, lightweight and built to last.",
+      "price": "219.00",
+      "stock_quantity": 0,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-02T10:00:00Z",
+      "updated_at": "2026-10-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 49,
+    "fields": {
+      "name": "Resistance Bands Kit",
+      "slug": "resistance-bands-kit",
+      "sku": "SPRT-0005",
+      "description": "Resistance Bands Kit for training at home or outdoors.",
+      "price": "24.99",
+      "stock_quantity": 127,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        4
+      ],
+      "tags": [
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-03T10:00:00Z",
+      "updated_at": "2026-10-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 50,
+    "fields": {
+      "name": "Two-Person Camping Tent",
+      "slug": "two-person-camping-tent",
+      "sku": "SPRT-0006",
+      "description": "Two-Person Camping Tent for training at home or outdoors.",
+      "price": "149.99",
+      "stock_quantity": 65,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [
+        1,
+        4,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-04T10:00:00Z",
+      "updated_at": "2026-10-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 51,
+    "fields": {
+      "name": "Ultralight Sleeping Bag",
+      "slug": "ultralight-sleeping-bag",
+      "sku": "SPRT-0007",
+      "description": "Ultralight Sleeping Bag for training at home or outdoors.",
+      "price": "119.00",
+      "stock_quantity": 16,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-05T10:00:00Z",
+      "updated_at": "2026-10-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 52,
+    "fields": {
+      "name": "40L Hiking Backpack",
+      "slug": "40l-hiking-backpack",
+      "sku": "SPRT-0008",
+      "description": "40L Hiking Backpack for your next adventure.",
+      "price": "89.95",
+      "stock_quantity": 66,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [
+        4
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-06T10:00:00Z",
+      "updated_at": "2026-10-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 53,
+    "fields": {
+      "name": "High-Density Foam Roller",
+      "slug": "high-density-foam-roller",
+      "sku": "SPRT-0009",
+      "description": "High-Density Foam Roller, lightweight and built to last.",
+      "price": "22.00",
+      "stock_quantity": 66,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-07T10:00:00Z",
+      "updated_at": "2026-10-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 54,
+    "fields": {
+      "name": "Jump Rope with Counter",
+      "slug": "jump-rope-with-counter",
+      "sku": "SPRT-0010",
+      "description": "Jump Rope with Counter for training at home or outdoors.",
+      "price": "14.99",
+      "stock_quantity": 141,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-08T10:00:00Z",
+      "updated_at": "2026-10-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 55,
+    "fields": {
+      "name": "Cycling Helmet",
+      "slug": "cycling-helmet",
+      "sku": "SPRT-0011",
+      "description": "Cycling Helmet for training at home or outdoors.",
+      "price": "59.00",
+      "stock_quantity": 127,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [
+        1,
+        4,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-09T10:00:00Z",
+      "updated_at": "2026-10-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 56,
+    "fields": {
+      "name": "Trekking Poles Pair",
+      "slug": "trekking-poles-pair",
+      "sku": "SPRT-0012",
+      "description": "Trekking Poles Pair for training at home or outdoors.",
+      "price": "49.50",
+      "stock_quantity": 119,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        4
+      ],
+      "tags": [
+        7,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-10T10:00:00Z",
+      "updated_at": "2026-10-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 57,
+    "fields": {
+      "name": "Waterproof Rain Jacket",
+      "slug": "waterproof-rain-jacket",
+      "sku": "CLTH-0003",
+      "description": "Waterproof Rain Jacket, made to last.",
+      "price": "129.00",
+      "stock_quantity": 0,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5,
+        4
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-11T10:00:00Z",
+      "updated_at": "2026-10-11T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 58,
+    "fields": {
+      "name": "Slim Fit Chino Pants",
+      "slug": "slim-fit-chino-pants",
+      "sku": "CLTH-0004",
+      "description": "Slim Fit Chino Pants, made to last.",
+      "price": "59.95",
+      "stock_quantity": 138,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [
+        1
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-12T10:00:00Z",
+      "updated_at": "2026-10-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 59,
+    "fields": {
+      "name": "Merino Wool Socks 3-Pack",
+      "slug": "merino-wool-socks-3-pack",
+      "sku": "CLTH-0005",
+      "description": "Merino Wool Socks 3-Pack with a relaxed, modern fit.",
+      "price": "34.00",
+      "stock_quantity": 20,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        5,
+        4
+      ],
+      "tags": [
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-13T10:00:00Z",
+      "updated_at": "2026-10-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 60,
+    "fields": {
+      "name": "Classic Denim Jacket",
+      "slug": "classic-denim-jacket",
+      "sku": "CLTH-0006",
+      "description": "Classic Denim Jacket, comfortable in every season.",
+      "price": "89.00",
+      "stock_quantity": 13,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-14T10:00:00Z",
+      "updated_at": "2026-10-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 61,
+    "fields": {
+      "name": "Fleece Pullover Hoodie",
+      "slug": "fleece-pullover-hoodie",
+      "sku": "CLTH-0007",
+      "description": "Fleece Pullover Hoodie with a relaxed, modern fit.",
+      "price": "64.99",
+      "stock_quantity": 69,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-15T10:00:00Z",
+      "updated_at": "2026-10-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 62,
+    "fields": {
+      "name": "Linen Button-Down Shirt",
+      "slug": "linen-button-down-shirt",
+      "sku": "CLTH-0008",
+      "description": "Linen Button-Down Shirt, comfortable in every season.",
+      "price": "54.50",
+      "stock_quantity": 120,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [
+        1,
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-16T10:00:00Z",
+      "updated_at": "2026-10-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 63,
+    "fields": {
+      "name": "Full-Grain Leather Belt",
+      "slug": "full-grain-leather-belt",
+      "sku": "CLTH-0009",
+      "description": "Full-Grain Leather Belt, comfortable in every season.",
+      "price": "45.00",
+      "stock_quantity": 140,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-17T10:00:00Z",
+      "updated_at": "2026-10-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 64,
+    "fields": {
+      "name": "Running Shorts",
+      "slug": "running-shorts",
+      "sku": "CLTH-0010",
+      "description": "Running Shorts, comfortable in every season.",
+      "price": "29.99",
+      "stock_quantity": 20,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        5,
+        4
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-18T10:00:00Z",
+      "updated_at": "2026-10-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 65,
+    "fields": {
+      "name": "Puffer Vest",
+      "slug": "puffer-vest",
+      "sku": "CLTH-0011",
+      "description": "Puffer Vest, made to last.",
+      "price": "79.95",
+      "stock_quantity": 138,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        5
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-10-19T10:00:00Z",
+      "updated_at": "2026-10-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 66,
+    "fields": {
+      "name": "Hydrating Face Moisturizer",
+      "slug": "hydrating-face-moisturizer",
+      "sku": "BEAU-0001",
+      "description": "Hydrating Face Moisturizer, dermatologist-tested.",
+      "price": "28.00",
+      "stock_quantity": 37,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        2,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-20T10:00:00Z",
+      "updated_at": "2026-10-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 67,
+    "fields": {
+      "name": "Vitamin C Serum",
+      "slug": "vitamin-c-serum",
+      "sku": "BEAU-0002",
+      "description": "Vitamin C Serum, dermatologist-tested.",
+      "price": "34.99",
+      "stock_quantity": 90,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-21T10:00:00Z",
+      "updated_at": "2026-10-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 68,
+    "fields": {
+      "name": "Bamboo Toothbrush 4-Pack",
+      "slug": "bamboo-toothbrush-4-pack",
+      "sku": "BEAU-0003",
+      "description": "Bamboo Toothbrush 4-Pack, gentle on all skin types.",
+      "price": "12.99",
+      "stock_quantity": 26,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7,
+        2
+      ],
+      "tags": [
+        1,
+        5,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-22T10:00:00Z",
+      "updated_at": "2026-10-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 69,
+    "fields": {
+      "name": "Natural Deodorant",
+      "slug": "natural-deodorant",
+      "sku": "BEAU-0004",
+      "description": "Natural Deodorant for your daily routine.",
+      "price": "11.50",
+      "stock_quantity": 116,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        1,
+        9,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-23T10:00:00Z",
+      "updated_at": "2026-10-23T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 70,
+    "fields": {
+      "name": "Sulfate-Free Shampoo",
+      "slug": "sulfate-free-shampoo",
+      "sku": "BEAU-0005",
+      "description": "Sulfate-Free Shampoo, gentle on all skin types.",
+      "price": "16.95",
+      "stock_quantity": 12,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        3,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-24T10:00:00Z",
+      "updated_at": "2026-10-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 71,
+    "fields": {
+      "name": "Mineral Sunscreen SPF 50",
+      "slug": "mineral-sunscreen-spf-50",
+      "sku": "BEAU-0006",
+      "description": "Mineral Sunscreen SPF 50, dermatologist-tested.",
+      "price": "19.99",
+      "stock_quantity": 13,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        7
+      ],
+      "tags": [
+        4,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-25T10:00:00Z",
+      "updated_at": "2026-10-25T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 72,
+    "fields": {
+      "name": "Electric Toothbrush",
+      "slug": "electric-toothbrush",
+      "sku": "BEAU-0007",
+      "description": "Electric Toothbrush for your daily routine.",
+      "price": "69.00",
+      "stock_quantity": 107,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        7,
+        1
+      ],
+      "tags": [
+        4
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-26T10:00:00Z",
+      "updated_at": "2026-10-26T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 73,
+    "fields": {
+      "name": "Beard Grooming Kit",
+      "slug": "beard-grooming-kit",
+      "sku": "BEAU-0008",
+      "description": "Beard Grooming Kit, gentle on all skin types.",
+      "price": "39.95",
+      "stock_quantity": 9,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        6
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-27T10:00:00Z",
+      "updated_at": "2026-10-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 74,
+    "fields": {
+      "name": "Lip Balm Set",
+      "slug": "lip-balm-set",
+      "sku": "BEAU-0009",
+      "description": "Lip Balm Set, gentle on all skin types.",
+      "price": "9.99",
+      "stock_quantity": 71,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        7
+      ],
+      "tags": [
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-28T10:00:00Z",
+      "updated_at": "2026-10-28T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 75,
+    "fields": {
+      "name": "Wooden Building Blocks",
+      "slug": "wooden-building-blocks",
+      "sku": "TOYS-0001",
+      "description": "Wooden Building Blocks for hours of fun.",
+      "price": "34.99",
+      "stock_quantity": 120,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        4,
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-29T10:00:00Z",
+      "updated_at": "2026-10-29T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 76,
+    "fields": {
+      "name": "Strategy Board Game",
+      "slug": "strategy-board-game",
+      "sku": "TOYS-0002",
+      "description": "Strategy Board Game, award-winning and great for ages 6 and up.",
+      "price": "44.95",
+      "stock_quantity": 87,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        8
+      ],
+      "tags": [
+        2,
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-30T10:00:00Z",
+      "updated_at": "2026-10-30T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 77,
+    "fields": {
+      "name": "1000-Piece Jigsaw Puzzle",
+      "slug": "1000-piece-jigsaw-puzzle",
+      "sku": "TOYS-0003",
+      "description": "1000-Piece Jigsaw Puzzle, award-winning and great for ages 6 and up.",
+      "price": "19.99",
+      "stock_quantity": 140,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        1,
+        2
+      ],
+      "is_archived": false,
+      "created_at": "2026-10-31T10:00:00Z",
+      "updated_at": "2026-10-31T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 78,
+    "fields": {
+      "name": "Remote Control Car",
+      "slug": "remote-control-car",
+      "sku": "TOYS-0004",
+      "description": "Remote Control Car the whole family can enjoy.",
+      "price": "59.00",
+      "stock_quantity": 30,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        4,
+        6,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-01T10:00:00Z",
+      "updated_at": "2026-11-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 79,
+    "fields": {
+      "name": "Magnetic Tiles Set",
+      "slug": "magnetic-tiles-set",
+      "sku": "TOYS-0005",
+      "description": "Magnetic Tiles Set for hours of fun.",
+      "price": "49.99",
+      "stock_quantity": 51,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        1,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-02T10:00:00Z",
+      "updated_at": "2026-11-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 80,
+    "fields": {
+      "name": "Plush Teddy Bear",
+      "slug": "plush-teddy-bear",
+      "sku": "TOYS-0006",
+      "description": "Plush Teddy Bear the whole family can enjoy.",
+      "price": "24.50",
+      "stock_quantity": 53,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        2,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-03T10:00:00Z",
+      "updated_at": "2026-11-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 81,
+    "fields": {
+      "name": "Kids Science Kit",
+      "slug": "kids-science-kit",
+      "sku": "TOYS-0007",
+      "description": "Kids Science Kit the whole family can enjoy.",
+      "price": "32.00",
+      "stock_quantity": 34,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8,
+        3
+      ],
+      "tags": [
+        5,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-04T10:00:00Z",
+      "updated_at": "2026-11-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 82,
+    "fields": {
+      "name": "Family Card Game",
+      "slug": "family-card-game",
+      "sku": "TOYS-0008",
+      "description": "Family Card Game the whole family can enjoy.",
+      "price": "14.99",
+      "stock_quantity": 35,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-05T10:00:00Z",
+      "updated_at": "2026-11-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 83,
+    "fields": {
+      "name": "Speed Puzzle Cube",
+      "slug": "speed-puzzle-cube",
+      "sku": "TOYS-0009",
+      "description": "Speed Puzzle Cube, award-winning and great for ages 6 and up.",
+      "price": "11.99",
+      "stock_quantity": 148,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        8
+      ],
+      "tags": [
+        1,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-06T10:00:00Z",
+      "updated_at": "2026-11-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 84,
+    "fields": {
+      "name": "Ergonomic Office Chair",
+      "slug": "ergonomic-office-chair",
+      "sku": "OFFC-0001",
+      "description": "Ergonomic Office Chair for a more productive workspace.",
+      "price": "289.00",
+      "stock_quantity": 85,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [
+        6,
+        9,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-07T10:00:00Z",
+      "updated_at": "2026-11-07T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 85,
+    "fields": {
+      "name": "Standing Desk Converter",
+      "slug": "standing-desk-converter",
+      "sku": "OFFC-0002",
+      "description": "Standing Desk Converter, sturdy enough for home or office.",
+      "price": "199.99",
+      "stock_quantity": 46,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-11-08T10:00:00Z",
+      "updated_at": "2026-11-08T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 86,
+    "fields": {
+      "name": "Gel Ink Pens 12-Pack",
+      "slug": "gel-ink-pens-12-pack",
+      "sku": "OFFC-0003",
+      "description": "Gel Ink Pens 12-Pack for a more productive workspace.",
+      "price": "12.49",
+      "stock_quantity": 63,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [
+        4,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-09T10:00:00Z",
+      "updated_at": "2026-11-09T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 87,
+    "fields": {
+      "name": "Hardcover Dotted Notebook",
+      "slug": "hardcover-dotted-notebook",
+      "sku": "OFFC-0004",
+      "description": "Hardcover Dotted Notebook, sturdy enough for home or office.",
+      "price": "18.95",
+      "stock_quantity": 124,
+      "is_featured": false,
+      "status": "draft",
+      "categories": [
+        9
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-11-10T10:00:00Z",
+      "updated_at": "2026-11-10T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 88,
+    "fields": {
+      "name": "Desk Organizer Tray",
+      "slug": "desk-organizer-tray",
+      "sku": "OFFC-0005",
+      "description": "Desk Organizer Tray that keeps your desk tidy.",
+      "price": "24.00",
+      "stock_quantity": 101,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [
+        2,
+        4,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-11T10:00:00Z",
+      "updated_at": "2026-11-11T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 89,
+    "fields": {
+      "name": "Monitor Riser Stand",
+      "slug": "monitor-riser-stand",
+      "sku": "OFFC-0006",
+      "description": "Monitor Riser Stand that keeps your desk tidy.",
+      "price": "36.99",
+      "stock_quantity": 30,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9,
+        1
+      ],
+      "tags": [
+        3,
+        4,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-12T10:00:00Z",
+      "updated_at": "2026-11-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 90,
+    "fields": {
+      "name": "Wireless Document Scanner",
+      "slug": "wireless-document-scanner",
+      "sku": "OFFC-0007",
+      "description": "Wireless Document Scanner that keeps your desk tidy.",
+      "price": "179.00",
+      "stock_quantity": 34,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        9,
+        1
+      ],
+      "tags": [
+        3,
+        6,
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-13T10:00:00Z",
+      "updated_at": "2026-11-13T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 91,
+    "fields": {
+      "name": "Whiteboard with Markers",
+      "slug": "whiteboard-with-markers",
+      "sku": "OFFC-0008",
+      "description": "Whiteboard with Markers that keeps your desk tidy.",
+      "price": "42.50",
+      "stock_quantity": 116,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [
+        2,
+        9,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-14T10:00:00Z",
+      "updated_at": "2026-11-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 92,
+    "fields": {
+      "name": "14-Inch Laptop Sleeve",
+      "slug": "14-inch-laptop-sleeve",
+      "sku": "OFFC-0009",
+      "description": "14-Inch Laptop Sleeve for a more productive workspace.",
+      "price": "27.99",
+      "stock_quantity": 73,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        9
+      ],
+      "tags": [
+        4,
+        5,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-15T10:00:00Z",
+      "updated_at": "2026-11-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 93,
+    "fields": {
+      "name": "Orthopedic Dog Bed",
+      "slug": "orthopedic-dog-bed",
+      "sku": "PETS-0001",
+      "description": "Orthopedic Dog Bed your pet will love.",
+      "price": "89.99",
+      "stock_quantity": 141,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-11-16T10:00:00Z",
+      "updated_at": "2026-11-16T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 94,
+    "fields": {
+      "name": "Cat Scratching Post",
+      "slug": "cat-scratching-post",
+      "sku": "PETS-0002",
+      "description": "Cat Scratching Post, vet-approved for cats and dogs.",
+      "price": "39.95",
+      "stock_quantity": 57,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 95,
+    "fields": {
+      "name": "Stainless Steel Pet Bowls",
+      "slug": "stainless-steel-pet-bowls",
+      "sku": "PETS-0003",
+      "description": "Stainless Steel Pet Bowls, durable enough for everyday use.",
+      "price": "19.99",
+      "stock_quantity": 55,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [
+        1,
+        7,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-18T10:00:00Z",
+      "updated_at": "2026-11-18T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 96,
+    "fields": {
+      "name": "Retractable Dog Leash",
+      "slug": "retractable-dog-leash",
+      "sku": "PETS-0004",
+      "description": "Retractable Dog Leash your pet will love.",
+      "price": "24.50",
+      "stock_quantity": 102,
+      "is_featured": true,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [
+        4,
+        9,
+        10
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-19T10:00:00Z",
+      "updated_at": "2026-11-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 97,
+    "fields": {
+      "name": "Interactive Cat Toy",
+      "slug": "interactive-cat-toy",
+      "sku": "PETS-0005",
+      "description": "Interactive Cat Toy your pet will love.",
+      "price": "15.99",
+      "stock_quantity": 106,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [
+        9
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-20T10:00:00Z",
+      "updated_at": "2026-11-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 98,
+    "fields": {
+      "name": "Grain-Free Dog Treats",
+      "slug": "grain-free-dog-treats",
+      "sku": "PETS-0006",
+      "description": "Grain-Free Dog Treats your pet will love.",
+      "price": "12.95",
+      "stock_quantity": 147,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [],
+      "is_archived": false,
+      "created_at": "2026-11-21T10:00:00Z",
+      "updated_at": "2026-11-21T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 99,
+    "fields": {
+      "name": "Pet Grooming Brush",
+      "slug": "pet-grooming-brush",
+      "sku": "PETS-0007",
+      "description": "Pet Grooming Brush your pet will love.",
+      "price": "17.00",
+      "stock_quantity": 15,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [
+        6,
+        7
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-22T10:00:00Z",
+      "updated_at": "2026-11-22T10:00:00Z"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 100,
+    "fields": {
+      "name": "Automatic Pet Feeder",
+      "slug": "automatic-pet-feeder",
+      "sku": "PETS-0008",
+      "description": "Automatic Pet Feeder your pet will love.",
+      "price": "79.00",
+      "stock_quantity": 74,
+      "is_featured": false,
+      "status": "active",
+      "categories": [
+        10
+      ],
+      "tags": [
+        2,
+        4,
+        5
+      ],
+      "is_archived": false,
+      "created_at": "2026-11-23T10:00:00Z",
+      "updated_at": "2026-11-23T10:00:00Z"
+    }
+  }
+]

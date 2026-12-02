@@ -85,6 +85,9 @@ DATABASES = {
     "default": env.db("DATABASE_URL"),
 }
 
+if DEBUG:
+    FIXTURE_DIRS = [BASE_DIR / "fixtures" / "dev"]
+
 
 # Cache
 # https://docs.djangoproject.com/en/6.1/topics/cache/#redis
