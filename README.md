@@ -2,14 +2,14 @@
 
 A product catalog application with a Django REST API backend and a Vue 3 frontend. The frontend's API client is generated from the backend's OpenAPI schema.
 
-> **Status:** early setup. The Django project (`server/`) and the Vue app (`client/`) are scaffolded. There are no catalog apps or models yet, and the Orval setup in `client/` is still to come.
+> **Status:** early setup. The Django project (`server/`) and the Vue app (`client/`) are scaffolded. The `catalog` app serves products, categories and tags, and the client has Tailwind CSS and an Orval-generated API client.
 
 ## Tech stack
 
 | Layer | Tools |
 | --- | --- |
 | Backend | Python, Django, Django REST Framework, drf-spectacular, django-cors-headers, django-environ, uv |
-| Frontend | Vue 3, TypeScript, Vite, Pinia, Vue Router, Orval, axios, pnpm |
+| Frontend | Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, Orval, axios, pnpm |
 | Infrastructure | PostgreSQL, Redis (cache), Docker Compose |
 
 ## Project layout
@@ -43,7 +43,7 @@ Backend config lives in `server/.env`. Docker Compose and Django both read it. C
 
 Postgres is published on `localhost:5432` and Redis on `localhost:6379`.
 
-For the frontend, set `VITE_API_BASE_URL=http://localhost:8000` in `client/.env`.
+For the frontend, copy `client/.env.example` to `client/.env`. It sets `VITE_API_BASE_URL=http://localhost:8000`, which the app uses to call the API and `pnpm api:generate` uses to download the schema.
 
 Don't commit `.env` files.
 
@@ -104,7 +104,7 @@ A request flows `urls.py → APIView → <Model>Service → <Model>Manager / Que
 
 Data flows `Page → Component → Pinia store → Orval-generated client → Django API`.
 
-- Orval generates the API functions and TypeScript types from the drf-spectacular schema endpoint. Don't edit generated code. Run `pnpm api:generate` again whenever the backend API changes.
+- Orval generates the API functions and TypeScript types from the drf-spectacular schema. `pnpm api:generate` runs `client/scripts/generate-api.sh`, which downloads the schema from the running backend, runs Orval, and deletes the downloaded schema. The output in `src/api/generated/` is gitignored. Don't edit generated code. Run `pnpm api:generate` again whenever the backend API changes.
 - Only Pinia stores call the API. Pages and components go through stores.
 - Pages only provide the outer layout. Everything shown inside a page is a component.
 
@@ -135,7 +135,7 @@ Data flows `Page → Component → Pinia store → Orval-generated client → Dj
 | --- | --- |
 | `pnpm install` | Install dependencies |
 | `pnpm dev` | Start the dev server |
-| `pnpm api:generate` | Regenerate the API client from the running backend |
+| `pnpm api:generate` | Download the schema from the running backend, regenerate the API client, delete the schema |
 | `pnpm build` | Production build |
 | `pnpm lint` | Lint |
 | `pnpm type-check` | Type-check |

@@ -7,7 +7,7 @@ The rules below are project rules. Follow them for every change. If a task seems
 ## Repo layout
 
 - `server/`: Django + Django REST Framework + drf-spectacular. Managed with **uv**.
-- `client/`: Vue 3 + TypeScript + Vite + Pinia + Vue Router + Orval (axios). Managed with **pnpm**.
+- `client/`: Vue 3 + TypeScript + Vite + Tailwind CSS v4 + Pinia + Vue Router + Orval (axios). Managed with **pnpm**.
 - `docker-compose.yaml`: Postgres + Redis, published on `localhost:5432` and `localhost:6379`. It reads `server/.env`, and Django reads the same file. Every key is listed in `server/.env.example`.
 
 ## Commands
@@ -27,7 +27,7 @@ uv run python manage.py spectacular --validate --fail-on-warn --file schema.yml 
 # Frontend (run from client/)
 pnpm install
 pnpm dev                                 # http://localhost:5173
-pnpm api:generate                        # Orval against the running backend's /api/schema/
+pnpm api:generate                        # downloads the schema from the running backend (VITE_API_BASE_URL), runs Orval, deletes the schema
 pnpm build
 pnpm lint
 pnpm type-check
@@ -78,8 +78,8 @@ Imports only go one way: `choices ← managers ← models ← serializers ← vi
 
 ### Structure
 
-- `src/api/http.ts`: the axios instance and the `apiClient` mutator Orval uses. Its base URL comes from `VITE_API_BASE_URL`.
-- `src/api/generated/`: Orval output. **Never edit it by hand**; regenerate instead.
+- `src/services/AxiosService.ts`: the `AxiosService` class, which owns the axios instance (base URL from `VITE_API_BASE_URL`), its shared `axiosService` instance, and the `apiClient` mutator Orval uses, which delegates to `axiosService.request()`. Put interceptors and default headers in `AxiosService`.
+- `src/api/generated/`: Orval output. **Never edit it by hand**; regenerate instead. Endpoint functions are in `endpoints/<tag>/<tag>.ts` (e.g. `@/api/generated/endpoints/products/products`), and types are in `model/`.
 - `src/stores/`: Pinia stores, the only code that calls the API.
 - `src/pages/`: route-level pages, outer layer only.
 - `src/components/layout/`: the app shell, header and nav.
@@ -88,19 +88,21 @@ Imports only go one way: `choices ← managers ← models ← serializers ← vi
 
 ### Orval
 
-- The config is in `client/orval.config.ts`, and `package.json` has the script `"api:generate": "orval"`.
-- Input is the drf-spectacular schema endpoint: `http://localhost:8000/api/schema/?format=json`.
-- Output settings: `client: 'axios-functions'`, `mode: 'tags-split'`, target `src/api/generated`, schemas in `src/api/generated/model`, `clean: true`, and `override.mutator` pointing to `apiClient` in `src/api/http.ts`.
+- The config is in `client/orval.config.ts`, and `package.json` has the script `"api:generate": "sh scripts/generate-api.sh"`. Always run `pnpm api:generate`, never `orval` directly.
+- `client/scripts/generate-api.sh` downloads the drf-spectacular schema from `${VITE_API_BASE_URL}/api/schema/?format=json` (read from `client/.env`) to a temporary `client/schema.json`, runs Orval on that file, and deletes it afterwards, even if generation fails. The backend must be running.
+- `src/api/generated/` and `schema.json` are gitignored. Regenerate after cloning or pulling API changes.
+- Output settings: `client: 'axios-functions'`, `mode: 'tags-split'`, target `src/api/generated/endpoints`, schemas in `src/api/generated/model`, `clean: true`, and `override.mutator` pointing to `apiClient` in `src/services/AxiosService.ts`.
 - The mutator returns `response.data`, so generated functions resolve to the typed response body.
 - Keep `client: 'axios-functions'`. Don't switch to the `vue-query` client, which puts API calls in components.
 
 ### Rules
 
-- **API calls only in stores.** Only `src/stores/**` may import functions from `@/api/generated`. Pages and components never import axios, `http.ts` or generated functions. Components may use `import type` from `@/api/generated/model` to type props. When the client is scaffolded, enforce this with `@typescript-eslint/no-restricted-imports` (`allowTypeImports: true`).
+- **API calls only in stores.** Only `src/stores/**` may import functions from `@/api/generated`. Pages and components never import axios, `AxiosService` or generated functions. Components may use `import type` from `@/api/generated/model` to type props. When the client is scaffolded, enforce this with `@typescript-eslint/no-restricted-imports` (`allowTypeImports: true`).
 - **Stores**: one Pinia setup store per resource (`stores/product.ts` → `useProductStore`). Each holds its data plus `loading`, `error` and pagination state. Actions wrap the generated functions. Use the generated types (`Product`, `ProductRequest`, `PatchedProductRequest`, `PaginatedProductList`) and never hand-write API types.
 - **Pages are the outer layer only.** A page renders a layout component and feature components, and passes route params down as props. No API calls, no store logic, no feature markup or styling. Anything that appears inside a page is a component.
 - **Components**: `<script setup lang="ts">`, PascalCase file names, grouped by feature folder. They read state from stores and call store actions, including the initial fetch (e.g. in `onMounted`). Prefer one container component that talks to the store and passes data to presentational children through props/emits.
-- **Env**: `VITE_API_BASE_URL` in `client/.env`.
+- **Env**: `VITE_API_BASE_URL` in `client/.env`. Every key is listed in `client/.env.example`.
+- **Styling**: Tailwind CSS v4 through `@tailwindcss/vite`. The entry stylesheet is `src/assets/main.css` (`@import "tailwindcss";`), imported in `main.ts`. There is no `tailwind.config.js`; theme customization goes in `main.css` with `@theme`.
 
 ## Changing the API (end to end)
 
