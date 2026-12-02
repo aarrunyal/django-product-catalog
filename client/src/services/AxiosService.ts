@@ -8,7 +8,9 @@ export class AxiosService {
   private readonly client: AxiosInstance
 
   constructor(baseURL: string = import.meta.env.VITE_API_BASE_URL) {
-    this.client = axios.create({ baseURL })
+    // `indexes: null` sends arrays as `tags=a&tags=b` (what Django's `getlist` reads)
+    // instead of axios's default `tags[]=a&tags[]=b`.
+    this.client = axios.create({ baseURL, paramsSerializer: { indexes: null } })
   }
 
   /** Sends the request and resolves to the typed response body. */
@@ -20,8 +22,10 @@ export class AxiosService {
 export const axiosService = new AxiosService()
 
 // Orval mutator (orval.config.ts → override.mutator): every generated function calls this.
-export const apiClient = <T>(config: AxiosRequestConfig, options?: AxiosRequestConfig): Promise<T> =>
-  axiosService.request<T>(config, options)
+export const apiClient = <T>(
+  config: AxiosRequestConfig,
+  options?: AxiosRequestConfig,
+): Promise<T> => axiosService.request<T>(config, options)
 
 export type ErrorType<Error> = AxiosError<Error>
 
