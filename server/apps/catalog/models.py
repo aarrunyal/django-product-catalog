@@ -8,7 +8,6 @@ from core.base.models import BaseModel
 
 class Category(BaseModel):
     name = models.CharField(max_length=100, unique=True)
-    slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
 
     objects = CategoryQuerySet.as_manager()
@@ -23,7 +22,6 @@ class Category(BaseModel):
 
 class Tag(BaseModel):
     name = models.CharField(max_length=50, unique=True)
-    slug = models.SlugField(max_length=60, unique=True)
 
     objects = TagQuerySet.as_manager()
 
@@ -36,7 +34,6 @@ class Tag(BaseModel):
 
 class Product(BaseModel):
     name = models.CharField(max_length=200, db_index=True)
-    slug = models.SlugField(max_length=220, unique=True)
     sku = models.CharField("SKU", max_length=64, unique=True)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
