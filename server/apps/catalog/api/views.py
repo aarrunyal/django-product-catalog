@@ -1,78 +1,81 @@
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
-from apps.catalog.api.serializers import CategorySerializer, ProductSerializer, TagSerializer
+from apps.catalog.api.serializers import (
+    CategorySerializer,
+    ProductSerializer,
+    TagSerializer,
+)
 from apps.catalog.models import Category, Product, Tag
-
+from core.base.pagination import BasePagination
+from core.base.views import BaseAPIView
 
 # Category
 
 
-class CategoryListView(APIView):
-    serializer_class = CategorySerializer
-
-    def get_queryset(self):
-        return Category.objects.non_archived().with_product_count()
-
-    @extend_schema(
+@extend_schema_view(
+    get=extend_schema(
         operation_id="categories_list",
         tags=["categories"],
         request=None,
         responses=CategorySerializer(many=True),
-    )
-    def get(self, request: Request) -> Response:
-        serializer = self.serializer_class(self.get_queryset(), many=True)
-        return Response(serializer.data)
+    ),
+)
+class CategoryListView(BaseAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+    def get_queryset(self):
+        return self.queryset.non_archived().with_product_count()
 
 
 # Tag
 
 
-class TagListView(APIView):
-    serializer_class = TagSerializer
-
-    def get_queryset(self):
-        return Tag.objects.non_archived().with_product_count()
-
-    @extend_schema(
+@extend_schema_view(
+    get=extend_schema(
         operation_id="tags_list",
         tags=["tags"],
         request=None,
         responses=TagSerializer(many=True),
-    )
-    def get(self, request: Request) -> Response:
-        serializer = self.serializer_class(self.get_queryset(), many=True)
-        return Response(serializer.data)
+    ),
+)
+class TagListView(BaseAPIView):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializer
+
+    def get_queryset(self):
+        return self.queryset.non_archived().with_product_count()
 
 
 # Product
 
 
-class ProductListView(APIView):
-    serializer_class = ProductSerializer
-
-    def get_queryset(self):
-        return Product.objects.non_archived().with_related()
-
-    @extend_schema(
+@extend_schema_view(
+    get=extend_schema(
         operation_id="products_list",
         tags=["products"],
         request=None,
         responses=ProductSerializer(many=True),
-    )
-    def get(self, request: Request) -> Response:
-        serializer = self.serializer_class(self.get_queryset(), many=True)
-        return Response(serializer.data)
+    ),
+)
+class ProductListView(BaseAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    pagination_class = BasePagination
+
+    def get_queryset(self):
+        return self.queryset.non_archived().with_related()
 
 
-class ProductDetailView(APIView):
+class ProductDetailView(BaseAPIView):
+    queryset = Product.objects.all()
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        return Product.objects.non_archived().with_related()
+        return self.queryset.non_archived().with_related()
 
     @extend_schema(
         operation_id="products_retrieve",
