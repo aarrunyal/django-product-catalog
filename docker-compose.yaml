@@ -1,0 +1,38 @@
+services:
+    pc_postgres:
+      image: postgres
+      container_name: pc_postgres
+      restart: always
+      env_file: ./server/.env
+      volumes:
+        - pg-data:/var/lib/pg/data
+      networks:
+        - network
+      ports:
+        - 5432:5432
+
+    # Redis
+    pc_redis:
+      image:
+        redis:7-alpine
+      container_name: pc_redis
+      volumes:
+      - redis-data:/var/lib/redis/data
+      env_file: ./server/.env
+      restart: always
+      networks:
+      - network
+      ports:
+        - 6379:6379
+
+networks:
+  network:
+    name: network
+volumes:
+  redis-data:
+    name : redis-data
+  pg-data:
+    name : pg-data
+    external : false # preventing from deleting this volume `docker-compose down` executed
+
+  

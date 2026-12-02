@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Env
+.env
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Generated OpenAPI schema (validation output)
+schema.yml
