@@ -22,7 +22,15 @@ class TagAdmin(BaseAdmin):
 
 @admin.register(Product)
 class ProductAdmin(BaseAdmin):
-    list_display = ["name", "sku", "price", "stock_quantity", "status", "is_featured", "is_archived"]
+    list_display = [
+        "name",
+        "sku",
+        "price",
+        "stock_quantity",
+        "status",
+        "is_featured",
+        "is_archived",
+    ]
     list_filter = ["status", "is_archived", "is_featured", "categories"]
     search_fields = ["name", "sku"]
     prepopulated_fields = {"slug": ("name",)}

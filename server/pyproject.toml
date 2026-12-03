@@ -12,3 +12,12 @@ dependencies = [
     "psycopg[binary]>=3.3.9",
     "redis>=8.2.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+extend-select = ["DJ"]
+ignore = ["RUF012"]

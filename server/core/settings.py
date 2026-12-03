@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 
 import environ
+
 from core.unfold import UNFOLD_SETTING
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
