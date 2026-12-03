@@ -4,12 +4,7 @@ from rest_framework.views import APIView
 
 
 class BaseAPIView(APIView):
-    """APIView base for every view in apps/.
-
-    `get()` lists `get_queryset()`: paginated when the view sets
-    `pagination_class`, a plain list otherwise. Views that serve something
-    else on GET (e.g. a detail view) override `get()`.
-    """
+    """APIView base for every view in apps/."""
 
     queryset = None
     serializer_class = None

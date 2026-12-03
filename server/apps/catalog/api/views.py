@@ -24,6 +24,8 @@ from core.base.views import BaseAPIView
     ),
 )
 class CategoryListView(BaseAPIView):
+    """Lists every category that isn't archived, with how many products it has."""
+
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
@@ -43,6 +45,8 @@ class CategoryListView(BaseAPIView):
     ),
 )
 class TagListView(BaseAPIView):
+    """Lists every tag that isn't archived, with how many products it has."""
+
     queryset = Tag.objects.all()
     serializer_class = TagSerializer
 
@@ -54,6 +58,8 @@ class TagListView(BaseAPIView):
 
 
 class BaseProductView(BaseAPIView):
+    """Shared setup for product views: only active, non-archived products, with their categories and tags."""
+
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
 
@@ -91,6 +97,8 @@ class BaseProductView(BaseAPIView):
     ),
 )
 class ProductListView(BaseProductView):
+    """Lists products page by page, optionally narrowed by search text, categories or tags."""
+
     pagination_class = BasePagination
 
     def get_queryset(self):
@@ -106,6 +114,8 @@ class ProductListView(BaseProductView):
 
 
 class ProductDetailView(BaseProductView):
+    """Returns a single product by its slug, or a 404 if there's no such product."""
+
     @extend_schema(
         operation_id="products_retrieve",
         tags=["products"],
