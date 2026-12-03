@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "server", "type": "shell", "command": "cd server && uv run python manage.py runserver" },
+    { "label": "client", "type": "shell", "command": "cd client && pnpm dev" },
+    { "label": "dev", "dependsOn": ["server", "client"] }
+  ]
+}
