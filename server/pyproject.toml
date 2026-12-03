@@ -11,5 +11,4 @@ dependencies = [
     "drf-spectacular>=0.30.0",
     "psycopg[binary]>=3.3.9",
     "redis>=8.2.0",
-    "whitenoise>=6.12.0",
 ]

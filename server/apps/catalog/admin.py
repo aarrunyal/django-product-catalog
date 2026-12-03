@@ -1,10 +1,11 @@
 from django.contrib import admin
 
 from apps.catalog.models import Category, Product, Tag
+from core.base.admin import BaseAdmin
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(BaseAdmin):
     list_display = ["name", "slug", "is_archived", "created_at"]
     list_filter = ["is_archived"]
     search_fields = ["name"]
@@ -12,7 +13,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 @admin.register(Tag)
-class TagAdmin(admin.ModelAdmin):
+class TagAdmin(BaseAdmin):
     list_display = ["name", "slug", "is_archived", "created_at"]
     list_filter = ["is_archived"]
     search_fields = ["name"]
@@ -20,7 +21,7 @@ class TagAdmin(admin.ModelAdmin):
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(BaseAdmin):
     list_display = ["name", "sku", "price", "stock_quantity", "status", "is_featured", "is_archived"]
     list_filter = ["status", "is_archived", "is_featured", "categories"]
     search_fields = ["name", "sku"]

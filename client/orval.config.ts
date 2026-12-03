@@ -15,7 +15,7 @@ export default defineConfig({
       clean: true,
       override: {
         mutator: {
-          path: 'src/services/AxiosService.ts',
+          path: 'src/helper/axios.ts',
           name: 'apiClient',
         },
       },
