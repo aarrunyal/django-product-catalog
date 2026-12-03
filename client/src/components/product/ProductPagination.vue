@@ -9,9 +9,10 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination'
+import type { ProductPaginationEmits, ProductPaginationProps } from '@/types/product'
 
-defineProps<{ page: number; pageSize: number; total: number }>()
-const emit = defineEmits<{ 'update:page': [page: number] }>()
+defineProps<ProductPaginationProps>()
+const emit = defineEmits<ProductPaginationEmits>()
 </script>
 
 <template>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import type { ProductGridSkeletonProps } from '@/types/product'
 
-withDefaults(defineProps<{ count?: number }>(), { count: 6 })
+withDefaults(defineProps<ProductGridSkeletonProps>(), { count: 6 })
 </script>
 
 <template>

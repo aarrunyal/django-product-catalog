@@ -1,19 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { ImageIcon } from '@lucide/vue'
 
-import type { Product } from '@/api/model'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useProduct } from '@/composables/useProduct'
+import type { ProductProps } from '@/types/product'
 
-const props = defineProps<{ product: Product }>()
+const props = defineProps<ProductProps>()
 
-// The API sends prices without a currency; the catalog shows them in USD.
-const priceFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
-
-const price = computed(() => priceFormatter.format(Number(props.product.price)))
-const inStock = computed(() => props.product.stock_quantity > 0)
-const isActive = computed(() => props.product.status === 'active')
+const { price, stockLabel, stockClass, isActive } = useProduct(() => props.product)
 </script>
 
 <template>
@@ -38,12 +33,7 @@ const isActive = computed(() => props.product.status === 'active')
 
       <div class="mt-auto flex items-baseline justify-between gap-2">
         <span class="text-lg font-semibold">{{ price }}</span>
-        <span
-          class="text-xs font-medium"
-          :class="inStock ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'"
-        >
-          {{ inStock ? `${product.stock_quantity} in stock` : 'Out of stock' }}
-        </span>
+        <span class="text-xs font-medium" :class="stockClass">{{ stockLabel }}</span>
       </div>
 
       <div v-if="product.categories.length" class="flex flex-wrap gap-1">

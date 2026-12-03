@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from '@lucide/vue'
 
-import type { Category } from '@/api/model'
 import { Badge } from '@/components/ui/badge'
 import {
   Combobox,
@@ -15,15 +14,11 @@ import {
   ComboboxTrigger,
   ComboboxViewport,
 } from '@/components/ui/combobox'
+import type { CategoryComboboxEmits, CategoryComboboxProps } from '@/types/filter'
 
-const props = defineProps<{
-  categories: Category[]
-  modelValue: string[]
-  id?: string
-  disabled?: boolean
-}>()
+const props = defineProps<CategoryComboboxProps>()
 
-const emit = defineEmits<{ 'update:modelValue': [slugs: string[]] }>()
+const emit = defineEmits<CategoryComboboxEmits>()
 
 const nameBySlug = computed(() => new Map(props.categories.map((c) => [c.slug, c.name])))
 

@@ -9,7 +9,7 @@ export const useCategoryStore = defineStore('category', () => {
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  async function fetchCategories() {
+  async function all() {
     loading.value = true
     error.value = null
     try {
@@ -21,5 +21,5 @@ export const useCategoryStore = defineStore('category', () => {
     }
   }
 
-  return { categories, loading, error, fetchCategories }
+  return { categories, loading, error, all }
 })

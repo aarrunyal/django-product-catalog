@@ -20,7 +20,7 @@ function changePage(next: number) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-onMounted(() => productStore.fetchProducts())
+onMounted(() => productStore.all())
 </script>
 
 <template>
@@ -40,7 +40,7 @@ onMounted(() => productStore.fetchProducts())
       role="alert"
     >
       <p class="text-sm text-destructive">{{ error }}</p>
-      <Button variant="outline" size="sm" class="mt-3" @click="productStore.fetchProducts()">
+      <Button variant="outline" size="sm" class="mt-3" @click="productStore.all()">
         Try again
       </Button>
     </div>

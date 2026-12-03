@@ -32,8 +32,8 @@ const search = computed({
 })
 
 onMounted(() => {
-  tagStore.fetchTags()
-  categoryStore.fetchCategories()
+  tagStore.all()
+  categoryStore.all()
 })
 </script>
 

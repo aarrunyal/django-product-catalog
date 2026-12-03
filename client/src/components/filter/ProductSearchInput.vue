@@ -7,8 +7,9 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group'
+import type { ProductSearchInputProps } from '@/types/filter'
 
-defineProps<{ id?: string }>()
+defineProps<ProductSearchInputProps>()
 
 // Presentational: the product store debounces the request.
 const model = defineModel<string>({ required: true })

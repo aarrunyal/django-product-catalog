@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import type { Tag } from '@/api/model'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import type { TagFilterEmits, TagFilterProps } from '@/types/filter'
 
-defineProps<{
-  tags: Tag[]
-  selected: string[]
-  loading?: boolean
-  error?: string | null
-}>()
+defineProps<TagFilterProps>()
 
-const emit = defineEmits<{ toggle: [slug: string] }>()
+const emit = defineEmits<TagFilterEmits>()
 </script>
 
 <template>

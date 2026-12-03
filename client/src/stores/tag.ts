@@ -9,7 +9,7 @@ export const useTagStore = defineStore('tag', () => {
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  async function fetchTags() {
+  async function all() {
     loading.value = true
     error.value = null
     try {
@@ -21,5 +21,5 @@ export const useTagStore = defineStore('tag', () => {
     }
   }
 
-  return { tags, loading, error, fetchTags }
+  return { tags, loading, error, all }
 })

@@ -1,28 +1,23 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useDebounceFn } from '@vueuse/core'
+import { isAxiosError } from 'axios'
 
-import { productsList } from '@/api/endpoints'
-import type { Product, ProductsListParams } from '@/api/model'
+import { productsList, productsRetrieve } from '@/api/endpoints'
+import type { Product } from '@/api/model'
+import type { ProductFilters } from '@/types/product'
 
-export interface ProductFilters {
-  search: string
-  categories: string[]
-  tags: string[]
-}
+const emptyFilters = (): ProductFilters => ({ search: '', categories: [], tags: [] })
 
 export const useProductStore = defineStore('product', () => {
   const products = ref<Product[]>([])
+  const product = ref<Product | null>(null)
   const count = ref(0)
   const loading = ref(false)
   const error = ref<string | null>(null)
-
-  const filters = ref<ProductFilters>({ search: '', categories: [], tags: [] })
+  const filters = ref(emptyFilters())
   const page = ref(1)
   const pageSize = ref(12)
-
-  // Incremented per request so a slower, older response can't overwrite a newer one.
-  let requestId = 0
 
   const pageCount = computed(() => Math.max(1, Math.ceil(count.value / pageSize.value)))
   const hasActiveFilters = computed(
@@ -32,42 +27,58 @@ export const useProductStore = defineStore('product', () => {
       filters.value.tags.length > 0,
   )
 
-  async function fetchProducts() {
-    const id = ++requestId
+  async function all() {
     const { search, categories, tags } = filters.value
-    const params: ProductsListParams = {
-      page: page.value,
-      page_size: pageSize.value,
-      search: search.trim() || undefined,
-      categories: categories.length ? categories : undefined,
-      tags: tags.length ? tags : undefined,
-    }
-
     loading.value = true
     error.value = null
     try {
-      const response = await productsList(params)
-      if (id !== requestId) return
+      const response = await productsList({
+        page: page.value,
+        page_size: pageSize.value,
+        search: search.trim() || undefined,
+        categories: categories.length ? categories : undefined,
+        tags: tags.length ? tags : undefined,
+      })
       products.value = response.results
       count.value = response.count
     } catch {
-      if (id === requestId) error.value = 'Could not load products.'
+      error.value = 'Could not load products.'
     } finally {
-      if (id === requestId) loading.value = false
+      loading.value = false
     }
   }
 
-  // Filter changes wait for a pause (typing, picking several tags/categories) before fetching.
-  const fetchProductsDebounced = useDebounceFn(fetchProducts, 300, { maxWait: 1000 })
-
-  function applyFilters() {
-    page.value = 1
-    fetchProductsDebounced()
+  async function get(slug: string) {
+    // Show what the list already knows about this product while the full copy loads.
+    product.value = products.value.find((p) => p.slug === slug) ?? null
+    loading.value = true
+    error.value = null
+    try {
+      product.value = await productsRetrieve(slug)
+    } catch (e) {
+      error.value =
+        isAxiosError(e) && e.response?.status === 404
+          ? 'Product not found.'
+          : 'Could not load this product.'
+    } finally {
+      loading.value = false
+    }
   }
+
+  // Filter changes wait for a pause (typing, picking several tags/categories),
+  // then go back to page 1 and fetch.
+  const applyFilters = useDebounceFn(
+    () => {
+      page.value = 1
+      all()
+    },
+    300,
+    { maxWait: 1000 },
+  )
 
   function setPage(next: number) {
     page.value = Math.min(Math.max(1, next), pageCount.value)
-    fetchProducts()
+    all()
   }
 
   function setSearch(search: string) {
@@ -88,21 +99,23 @@ export const useProductStore = defineStore('product', () => {
   }
 
   function clearFilters() {
-    filters.value = { search: '', categories: [], tags: [] }
+    filters.value = emptyFilters()
     applyFilters()
   }
 
   return {
+    products,
+    product,
+    count,
+    loading,
+    error,
     filters,
     page,
     pageSize,
-    products,
-    count,
     pageCount,
     hasActiveFilters,
-    loading,
-    error,
-    fetchProducts,
+    all,
+    get,
     setPage,
     setSearch,
     setCategories,

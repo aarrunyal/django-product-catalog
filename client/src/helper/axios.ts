@@ -1,4 +1,4 @@
-import axios, { type AxiosError, type AxiosInstance, type AxiosRequestConfig } from 'axios'
+import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios'
 
 /**
  * Owns the app's axios instance. The Orval-generated client reaches it through
@@ -26,7 +26,3 @@ export const apiClient = <T>(
   config: AxiosRequestConfig,
   options?: AxiosRequestConfig,
 ): Promise<T> => axiosService.request<T>(config, options)
-
-export type ErrorType<Error> = AxiosError<Error>
-
-export type BodyType<BodyData> = BodyData

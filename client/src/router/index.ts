@@ -8,7 +8,14 @@ const router = createRouter({
       name: 'products',
       component: () => import('@/pages/ProductsPage.vue'),
     },
+    {
+      path: '/products/:slug',
+      name: 'product-detail',
+      component: () => import('@/pages/ProductDetailPage.vue'),
+      props: true,
+    },
   ],
+  scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
 })
 
 export default router
