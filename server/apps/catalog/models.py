@@ -2,7 +2,7 @@ from django.db import models
 from django.db.models import Q
 
 from apps.catalog.choices import ProductStatus
-from apps.catalog.managers import CategoryQuerySet, ProductQuerySet, TagQuerySet
+from apps.catalog.managers import CategoryManager, ProductManager, TagManager
 from core.base.models import BaseModel
 
 
@@ -10,7 +10,7 @@ class Category(BaseModel):
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
 
-    objects = CategoryQuerySet.as_manager()
+    objects = CategoryManager.as_manager()
 
     class Meta:
         ordering = ["name"]
@@ -23,7 +23,7 @@ class Category(BaseModel):
 class Tag(BaseModel):
     name = models.CharField(max_length=50, unique=True)
 
-    objects = TagQuerySet.as_manager()
+    objects = TagManager.as_manager()
 
     class Meta:
         ordering = ["name"]
@@ -45,7 +45,7 @@ class Product(BaseModel):
     categories = models.ManyToManyField(Category, related_name="products", blank=True)
     tags = models.ManyToManyField(Tag, related_name="products", blank=True)
 
-    objects = ProductQuerySet.as_manager()
+    objects = ProductManager.as_manager()
 
     class Meta:
         ordering = ["-created_at"]

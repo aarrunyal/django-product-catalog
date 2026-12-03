@@ -11,14 +11,6 @@ export interface ProductFilters {
   tags: string[]
 }
 
-// Filter params not in the API schema yet (the backend ignores them for now).
-// Delete this once the backend declares them and `pnpm api:generate` has run.
-interface PendingProductFilterParams {
-  search?: string
-  categories?: string[]
-  tags?: string[]
-}
-
 export const useProductStore = defineStore('product', () => {
   const products = ref<Product[]>([])
   const count = ref(0)
@@ -43,7 +35,7 @@ export const useProductStore = defineStore('product', () => {
   async function fetchProducts() {
     const id = ++requestId
     const { search, categories, tags } = filters.value
-    const params: ProductsListParams & PendingProductFilterParams = {
+    const params: ProductsListParams = {
       page: page.value,
       page_size: pageSize.value,
       search: search.trim() || undefined,

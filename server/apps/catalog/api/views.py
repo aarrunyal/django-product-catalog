@@ -1,4 +1,4 @@
-from drf_spectacular.utils import extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework.exceptions import NotFound
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -53,30 +53,59 @@ class TagListView(BaseAPIView):
 # Product
 
 
+class BaseProductView(BaseAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+    def get_queryset(self):
+        return self.queryset.non_archived().with_related().active()
+
+
 @extend_schema_view(
     get=extend_schema(
         operation_id="products_list",
         tags=["products"],
         request=None,
+        parameters=[
+            OpenApiParameter(
+                "search",
+                str,
+                description="Partial match on name, description, SKU or price.",
+            ),
+            OpenApiParameter(
+                "categories",
+                str,
+                many=True,
+                explode=True,
+                description="Category slugs; products in any of them.",
+            ),
+            OpenApiParameter(
+                "tags",
+                str,
+                many=True,
+                explode=True,
+                description="Tag slugs; products with any of them.",
+            ),
+        ],
         responses=ProductSerializer(many=True),
     ),
 )
-class ProductListView(BaseAPIView):
-    queryset = Product.objects.all()
-    serializer_class = ProductSerializer
+class ProductListView(BaseProductView):
     pagination_class = BasePagination
 
     def get_queryset(self):
-        return self.queryset.non_archived().with_related()
+        queryset = super().get_queryset()
+        params = self.request.query_params
+        if params.getlist("categories"):
+            queryset = queryset.in_category(params.getlist("categories"))
+        if params.getlist("tags"):
+            queryset = queryset.with_tag(params.getlist("tags"))
+        if params.get("search"):
+            queryset = queryset.search_by(params.get("search"))
+        return queryset
 
 
-class ProductDetailView(BaseAPIView):
-    queryset = Product.objects.all()
-    serializer_class = ProductSerializer
-
-    def get_queryset(self):
-        return self.queryset.non_archived().with_related()
-
+class ProductDetailView(BaseProductView):
     @extend_schema(
         operation_id="products_retrieve",
         tags=["products"],
