@@ -145,3 +145,13 @@ Data flows `Page → Component → Pinia store → Orval-generated client → Dj
 ## Conventions
 
 The full coding rules for both apps are in [CLAUDE.md](CLAUDE.md), and Claude Code follows them too. Read it before contributing.
+
+## Building and previewing the frontend
+
+From `client/`, with the backend running:
+
+```bash
+pnpm build     # type-check, then build into client/dist/
+pnpm preview   # serve client/dist/ at http://localhost:4173
+pnpm preview --port 5173 
+```
